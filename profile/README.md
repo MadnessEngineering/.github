@@ -2,90 +2,148 @@
 
 > **Chaos Bumpers for Bowling with Agents**
 
-Welcome to the lab. We build the workshop that AI agents work *in* — task coordination, MCP plumbing, codebase cartography, git tooling, and live telemetry for watching your agents think. Every piece talks to every other piece, usually over MQTT, occasionally on purpose.
+Welcome to the lab. We build the workshop that AI agents work *in*: task coordination, MCP plumbing, codebase cartography, git tooling, a browser and a terminal you can drive from a script, and live telemetry for watching your agents think. Every piece talks to every other piece, usually over MQTT, occasionally on purpose.
 
 ```
-                      you  +  your agents
-                             │
-              ┌──────────────┴──────────────┐
-              │      🎭  Inventorium        │   the dashboard
-              │     madnessinteractive.cc   │
-              └──┬──────────┬───────────┬───┘
-                 │          │           │
-          🔮 Omnispindle  🗺️ Cartogomancy  📡 MadQTT
-           MCP spine      code → 3D city   live agent TUI
-                 │
-          🖥️ Madness Desktop
-           git, but mad
+                         you  +  your agents
+                                  │
+       crochetomancy hooks ───────┼───── MQTT ───▶  MadQTT       live agent TUI
+                                  │                 Tinker       scriptable browser
+                                  │                 shellomancy  offline terminal
+            ┌─────────────────────┴─────────────────────┐
+            │   Inventorium  ·  madnessinteractive.cc   │   the dashboard (web)
+            └──────┬────────────────────────────┬───────┘
+                   │                            │
+             Omnispindle                  Cartogomancy
+             MCP spine                    code → 3D city
+                   │
+            Madness Desktop
+            git, but mad
 ```
 
 ---
 
-## 🎭 Inventorium
+## 🗝️ Two doors into the lab
 
-**The Madness Interactive dashboard** — todos, projects, AI chat, mind maps, and SwarmDesk in one unified workspace. Built for developers who want to harness AI agents without losing track of what any of them are doing.
+You'll see two kinds of repo here, and they're reached differently.
 
-Its signature trick is **SwarmDesk**: press <kbd>0</kbd> anywhere in the dashboard and walk through your codebase as a living 3D city — buildings are files, height is complexity, red glow means git churn says *danger*.
+| | What you get | How you get in |
+|---|---|---|
+| 🔓 **Public** | The source. Clone it, fork it, read it, break it. | `git clone`, or the package/installer listed below |
+| 🔒 **Private** | The *product*, not the source. It runs hosted at [madnessinteractive.cc](https://madnessinteractive.cc). | Sign in for free as a **Lab Visitor**, or unlock the rest with a **Madness Pass** |
 
-🔗 [madnessinteractive.cc](https://madnessinteractive.cc) · [Docs](https://madnessinteractive.cc/docs) · [Getting Started](https://madnessinteractive.cc/docs/getting-started)
+So a 🔒 badge on a pinned repo doesn't mean you're locked out of the thing, just out of its source. Here's where each private one surfaces:
 
-## 🔮 Omnispindle
+| Private repo | Where to try it |
+|---|---|
+| **Inventorium** | [madnessinteractive.cc](https://madnessinteractive.cc): the whole dashboard, free tier included |
+| **SwarmDesk** | Inside the dashboard: press <kbd>0</kbd> (Madness Pass) |
+| **MadQTT** | `pip install madqtt`: the package is public, the source isn't |
+| **Digitomancy** | Its public twin, [digitomancy-plugin](https://github.com/MadnessEngineering/digitomancy-plugin) |
+| **Anathesmelt** | Our private config forge. The Claude Code hooks it runs ship publicly as [crochetomancy](https://github.com/MadnessEngineering/crochetomancy) |
 
-**The MCP spindle for your agents.** A Model Context Protocol server that connects Claude Desktop, Claude Code, Cursor, and Gemini CLI to your Madness Interactive data. Your IDE agents read and update the same todos, projects, lessons, and sessions your dashboard sees — one source of truth, every tool in sync.
+Everything else marked private is workshop internals and half-built experiments. Some may come through one of the two doors later. No promises.
 
-Beyond todos: agent session genealogy (create, fork, spawn, tree), a lessons-learned knowledge base, RAG search, and `get_context_bundle` for handing an agent a compressed snapshot of project state. Open source — self-host it or point at the hosted instance:
+---
+
+## 🌐 madnessinteractive.cc: the hosted lab
+
+### 🎭 Inventorium
+
+**The Madness Interactive dashboard.** Todos, projects, quests, AI chat, mind maps, lessons learned, and SwarmDesk in one workspace. Built for developers who want to harness AI agents without losing track of what any of them are doing.
+
+Its signature trick is **SwarmDesk**: press <kbd>0</kbd> anywhere in the dashboard and walk through your codebase as a living 3D city. Buildings are files, height is complexity, and a red glow means git churn says *danger*.
+
+| 🧪 Lab Visitor: free | 🎟️ Madness Pass |
+|---|---|
+| Todo & project dashboard | Everything in Lab Visitor |
+| Quests: chains, gates & agent check-ins | **SwarmDesk** 3D workspace |
+| AI chat (bring your own key) | **Agent Workshop**: visual NPC loadout builder |
+| MCP tool access (50 todos, 3 projects) | **Fantasy world map** & **Code Inventory** |
+| Mind map, lessons tracker, the Chronicle timeline | MCP tool access, unlimited |
+| Export your data, always, on any tier | **Chronomancy** version history |
+| | Priority support |
+
+🔗 [Pricing](https://madnessinteractive.cc/#pricing) · [All features](https://madnessinteractive.cc/features) · [Teams](https://madnessinteractive.cc/teams) · [Docs](https://madnessinteractive.cc/docs/) · [Getting Started](https://madnessinteractive.cc/docs/getting-started)
+
+### 🔌 Plug your agents in
+
+Any tier can hand its todos, projects and lessons to Claude Code, Claude Desktop, Cursor or Gemini CLI over MCP. Grab an API key from your account, then:
 
 ```bash
-claude mcp add --transport http omnispindle https://madnessinteractive.cc/api/mcp/ \
+claude mcp add --scope user --transport http omnispindle https://mcp.madnessinteractive.cc/api/mcp/ \
   --header "Authorization: Bearer YOUR_API_KEY"
 ```
 
-🔗 [Repo](https://github.com/MadnessEngineering/Omnispindle) · [Docs](https://madnessinteractive.cc/docs/omnispindle)
+Your IDE agents now read and write the same data your dashboard shows. One source of truth, every tool in sync. Setup for the other clients is in the [Omnispindle docs](https://madnessinteractive.cc/docs/omnispindle).
 
-## 🗺️ Cartogomancy
+---
 
-**Map your code into a 3D city.** The CLI analysis engine that powers SwarmDesk: run it on any JS/TS project and it produces a city file encoding structure, cyclomatic complexity, git churn, test coverage, and redundancy metrics. Upload it and your repo becomes a navigable skyline.
+## 🔓 Open source
+
+### 🧵 Agent plumbing
+
+**[🔮 Omnispindle](https://github.com/MadnessEngineering/Omnispindle)**: *a todo system that went wonderfully, intentionally wrong.* The MCP server behind the hosted lab: todos, quests, lessons learned, agent session genealogy, semantic search, and `get_context_bundle` for handing an agent a compressed snapshot of project state. Self-host it (`pip install omnispindle`) or connect to the hosted instance above.
+
+**[🗺️ Cartogomancy](https://github.com/MadnessEngineering/cartogomancy)**: *map your code into a 3D city.* The analysis engine behind SwarmDesk. Point it at any JS/TS project and it writes a city file covering structure, complexity, git churn, test coverage and redundancy. The CLI is open. Uploading the city to fly it in SwarmDesk takes an account.
 
 ```bash
 npm install -g @madnessengineering/cartogomancy
 cartogomancy . --upload
 ```
 
-🔗 [Repo](https://github.com/MadnessEngineering/cartogomancy) · [Docs](https://madnessinteractive.cc/docs/cartogomancy)
-
-## 🖥️ Madness Desktop
-
-**Focus on what matters instead of fighting with Git.** A fork of GitHub Desktop rebuilt for multi-machine workshop coordination:
-
-- **Hook Loadouts** — install composable git hook scripts per-repo from the UI, with presets for MQTT context publishing, secret scanning, auto-pull, and todo prefixing
-- **MQTT integration** — every machine on the network sees real-time commit activity from every other machine
-- **Omnispindle integration** — live todos in the sidebar, injectable into commit messages
-
-🔗 [Repo](https://github.com/MadnessEngineering/madnessDesktop) · [Releases](https://github.com/MadnessEngineering/madnessDesktop/releases)
-
-## 📡 MadQTT
-
-**Turn the firehose into something a Mad Tinker can read.** A live terminal UI for the lab's MQTT + MongoDB event stream — watch every Claude Code session across every machine in real time: which tools they're calling, what's succeeding, what's on fire.
+**[🧶 crochetomancy](https://github.com/MadnessEngineering/crochetomancy)**: *Claude Code hooks, woven into a loadout you can pick apart.* Every hook event gets caught and turned into something useful: Mongo event logs, MQTT broadcasts, todo context injected back into your prompts, autocommits when a session stops. It's split into integration groups, and each one quietly does nothing when its dependency is missing, so `python3` alone gets you a working install.
 
 ```bash
-pip install madqtt
-madqtt
+git clone https://github.com/MadnessEngineering/crochetomancy.git ~/.claude/hooks
+python3 ~/.claude/hooks/install.py
 ```
 
-🔗 [PyPI](https://pypi.org/project/madqtt/)
+**[🪨 madman](https://github.com/MadnessEngineering/madman)**: *why underengineer anything?* The Mad Tinker voice as a Claude Code skill and plugin. A loving inversion of [Caveman](https://github.com/JuliusBrussee/caveman).
+
+**[📢 Titancall](https://github.com/MadnessEngineering/Titancall)**: *Protocol 3: Protect the Pilot.* A notification CLI that wires game voice lines into Claude Code hooks, so your agent tells you it's done the way a Titan would. macOS. Bring your own voice files.
+
+### 🛠️ Apps (early builds, Apple Silicon first)
+
+**[🔭 Tinker](https://github.com/MadnessEngineering/Tinker)**: *a madness-engineered browser for tinkerers and test enthusiasts.* A native webview you drive from anywhere: `tinker ctl`, REST, WebSocket, MQTT, or MCP. Record and replay sessions, take screenshots, keep visual baselines, and diff them pixel by pixel. macOS (Apple Silicon) and Windows builds on [Releases](https://github.com/MadnessEngineering/Tinker/releases).
+
+**[🖥️ Madness Desktop](https://github.com/MadnessEngineering/madnessDesktop)**: *focus on what matters instead of fighting with Git.* A fork of [GitHub Desktop](https://github.com/desktop/desktop) rebuilt for multi-machine workshop coordination: per-repo **Hook Loadouts**, real-time MQTT commit events from every machine, a live Omnispindle todo sidebar, and submodule tooling.
+
+**[🐚 shellomancy](https://github.com/MadnessEngineering/shellomancy)**: a fork of the [Warp](https://github.com/warpdotdev/warp) terminal that runs fully offline, with the cloud agent removed and the lab wired in instead: a `shellomancy` control CLI, an MQTT bridge, and a MadQTT side pane. Build from source for now.
+
+**[🧩 madness-sdk](https://github.com/MadnessEngineering/madness-sdk)**: the shared parts that keep the apps feeling like one family. One keybinding spec for Rust and TypeScript, plus themes, settings, an Omnispindle client, and the `madctl` CLI. 0.x, and it moves with the apps.
+
+```bash
+brew install --cask madnessengineering/tap/tinker
+brew install --cask madnessengineering/tap/madness-desktop
+```
+
+Both casks come from our [homebrew-tap](https://github.com/MadnessEngineering/homebrew-tap). The builds are unsigned, so the tap README covers the quarantine step.
+
+### 📱 Phone & desktop automation
+
+**[👆 digitomancy-plugin](https://github.com/MadnessEngineering/digitomancy-plugin)**: *divination by fingers.* Android automation for people and agents, with anchors, checkpoints, resumable routines, and a Tasker bridge. Use it as a CLI (`dgm`), an MCP server, or a Claude plugin. Early, but working.
+
+**[📋 MadTaskCentral](https://github.com/MadnessEngineering/MadTaskCentral)**: a collection of Mad Tasker projects for Android.
+
+**Hammerspoon Spoons** for macOS:
+
+| Spoon | What it does |
+|---|---|
+| [⚙️ Orrery](https://github.com/MadnessEngineering/Orrery.spoon) | *Clockwork for a cluttered desktop.* An agent proposes a window arrangement, Lua checks it, and the arrangement applies one tick at a time, with undo |
+| [🐇 Hopper](https://github.com/MadnessEngineering/Hopper.spoon) | Your newest screenshot or download, one call away |
+| [⌨️ BindForge](https://github.com/MadnessEngineering/BindForge.spoon) | Hotkeys as data, with a visual keymap editor and live rebinding |
+
+### 🗄️ Cabinet of curiosities
+
+Older experiments. They still work as references, but they may lag behind current Omnispindle.
+
+- **[MadnessThemes](https://github.com/MadnessEngineering/MadnessThemes)**: 19 color + voice themes with a contrast contract
+- **[DevCrystal-TaskForge](https://github.com/MadnessEngineering/DevCrystal-TaskForge)**: a Terraria mod that turns your todos into in-game Task Crystals
+- **[RaidShadowLegendsButItsMCP](https://github.com/MadnessEngineering/RaidShadowLegendsButItsMCP)**: an MCP server for Raid Shadow Legends. Obviously.
+- **[Swarmonomicon](https://github.com/MadnessEngineering/Swarmonomicon)**: Rust multi-agent orchestration with an MQTT intake and a Q-learning Flappy Bird
+- **[OmniLadle.spoon](https://github.com/MadnessEngineering/OmniLadle.spoon)**: the mystical ladle that serves fresh data from the Omnispindle's depths
 
 ---
 
-## 🤖 Claude Code Integrations
-
-The lab runs on Claude Code, and the glue is a growing set of hooks, skills, and MCP configurations:
-
-- **Connect via MCP today** — the [Omnispindle docs](https://madnessinteractive.cc/docs/omnispindle) cover hooking up Claude Desktop, Claude Code, Cursor, and Gemini CLI in one command each
-- **Watch your agents live** — Claude Code hooks publish session telemetry over MQTT; [MadQTT](https://pypi.org/project/madqtt/) renders the stream
-- **Hooks setup** — our full hook suite (the thing producing that telemetry) is being prepared for public release, along with setup guides
-
-📖 Full MCP + hooks documentation coming soon. The mad science is being peer-reviewed.
-
----
-
-🔗 [GitHub](https://github.com/MadnessEngineering) · [Madness Interactive](https://madnessinteractive.cc) · *All experiments reserved.*
+🔗 [GitHub](https://github.com/MadnessEngineering) · [Madness Interactive](https://madnessinteractive.cc) · [Discord](https://discord.gg/sF2AhvSG) · *All experiments reserved.*
