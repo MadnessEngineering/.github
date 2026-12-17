@@ -4,6 +4,8 @@
 
 Welcome to the lab. We build the workshop that AI agents work *in*: task coordination, MCP plumbing, codebase cartography, git tooling, a browser and a terminal you can drive from a script, and live telemetry for watching your agents think. Every piece talks to every other piece, usually over MQTT, occasionally on purpose.
 
+**Jump to:** [Two doors](#%EF%B8%8F-two-doors-into-the-lab) · [The hosted lab](#-madnessinteractivecc-the-hosted-lab) · [Open source](#-open-source) · [Curiosities](#%EF%B8%8F-cabinet-of-curiosities)
+
 ```
                          you  +  your agents
                                   │
@@ -25,16 +27,14 @@ Welcome to the lab. We build the workshop that AI agents work *in*: task coordin
 
 ## 🗝️ Two doors into the lab
 
-You'll see two kinds of repo here, and they're reached differently.
+There are two ways in, depending on the repo.
 
-| | What you get | How you get in |
-|---|---|---|
-| 🔓 **Public** | The source. Clone it, fork it, read it, break it. | `git clone`, or the package/installer listed below |
-| 🔒 **Private** | The *product*, not the source. It runs hosted at [madnessinteractive.cc](https://madnessinteractive.cc). | Sign in for free as a **Lab Visitor**, or unlock the rest with a **Madness Pass** |
+- 📖 **Open source**: the code is right here. Clone it, fork it, read it, break it. Everything in the [Open source](#-open-source) section below.
+- 🌐 **Hosted**: some of the lab lives in private repos you won't find in the list. You're not locked out of those *things*, just out of their source: they run at [madnessinteractive.cc](https://madnessinteractive.cc). Sign in free as a **Lab Visitor**, or unlock the rest with a **Madness Pass**.
 
-So a 🔒 badge on a pinned repo doesn't mean you're locked out of the thing, just out of its source. Here's where each private one surfaces:
+Where each private piece surfaces:
 
-| Private repo | Where to try it |
+| Private repo | Where you can use it |
 |---|---|
 | **Inventorium** | [madnessinteractive.cc](https://madnessinteractive.cc): the whole dashboard, free tier included |
 | **SwarmDesk** | Inside the dashboard: press <kbd>0</kbd> (Madness Pass) |
@@ -42,7 +42,7 @@ So a 🔒 badge on a pinned repo doesn't mean you're locked out of the thing, ju
 | **Digitomancy** | Its public twin, [digitomancy-plugin](https://github.com/MadnessEngineering/digitomancy-plugin) |
 | **Anathesmelt** | Our private config forge. The Claude Code hooks it runs ship publicly as [crochetomancy](https://github.com/MadnessEngineering/crochetomancy) |
 
-Everything else marked private is workshop internals and half-built experiments. Some may come through one of the two doors later. No promises.
+The rest of the private repos are workshop internals and half-built experiments. Some may come through one of the two doors later. No promises.
 
 ---
 
@@ -53,6 +53,13 @@ Everything else marked private is workshop internals and half-built experiments.
 **The Madness Interactive dashboard.** Todos, projects, quests, AI chat, mind maps, lessons learned, and SwarmDesk in one workspace. Built for developers who want to harness AI agents without losing track of what any of them are doing.
 
 Its signature trick is **SwarmDesk**: press <kbd>0</kbd> anywhere in the dashboard and walk through your codebase as a living 3D city. Buildings are files, height is complexity, and a red glow means git churn says *danger*.
+
+<p align="center"><img src="https://raw.githubusercontent.com/MadnessEngineering/.github/main/profile/assets/swarmdesk-3d-202610.webp" alt="SwarmDesk: a codebase rendered as a 3D city of glowing districts, with the AI chat and city controls docked on the right" width="100%"></p>
+
+<table><tr>
+<td width="50%"><img src="https://raw.githubusercontent.com/MadnessEngineering/.github/main/profile/assets/code-inventory-202610.webp" alt="Code Inventory: every file as a loot card rated by complexity, with a legendary item open in the detail drawer"><br><sub><b>Code Inventory</b>: every file as a loot card, rarity from real metrics</sub></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/MadnessEngineering/.github/main/profile/assets/chronomancy-202610.webp" alt="Chronomancy: three versions of a codebase stacked as glowing strata in the 3D city"><br><sub><b>Chronomancy</b>: releases stacked as strata, so a refactor is visible from the side</sub></td>
+</tr></table>
 
 | 🧪 Lab Visitor: free | 🎟️ Madness Pass |
 |---|---|
@@ -130,19 +137,24 @@ Both casks come from our [homebrew-tap](https://github.com/MadnessEngineering/ho
 
 | Spoon | What it does |
 |---|---|
-| [⚙️ Orrery](https://github.com/MadnessEngineering/Orrery.spoon) | *Clockwork for a cluttered desktop.* An agent proposes a window arrangement, Lua checks it, and the arrangement applies one tick at a time, with undo |
-| [🐇 Hopper](https://github.com/MadnessEngineering/Hopper.spoon) | Your newest screenshot or download, one call away |
-| [⌨️ BindForge](https://github.com/MadnessEngineering/BindForge.spoon) | Hotkeys as data, with a visual keymap editor and live rebinding |
+| [Orrery](https://github.com/MadnessEngineering/Orrery.spoon) | *Clockwork for a cluttered desktop.* An agent proposes a window arrangement, Lua checks it, and the arrangement applies one tick at a time, with undo |
+| [Hopper](https://github.com/MadnessEngineering/Hopper.spoon) | Your newest screenshot or download, one call away |
+| [BindForge](https://github.com/MadnessEngineering/BindForge.spoon) | Hotkeys as data, with a visual keymap editor and live rebinding |
 
 ### 🗄️ Cabinet of curiosities
 
 Older experiments. They still work as references, but they may lag behind current Omnispindle.
+
+<details>
+<summary>Open the cabinet (5 experiments)</summary>
 
 - **[MadnessThemes](https://github.com/MadnessEngineering/MadnessThemes)**: 19 color + voice themes with a contrast contract
 - **[DevCrystal-TaskForge](https://github.com/MadnessEngineering/DevCrystal-TaskForge)**: a Terraria mod that turns your todos into in-game Task Crystals
 - **[RaidShadowLegendsButItsMCP](https://github.com/MadnessEngineering/RaidShadowLegendsButItsMCP)**: an MCP server for Raid Shadow Legends. Obviously.
 - **[Swarmonomicon](https://github.com/MadnessEngineering/Swarmonomicon)**: Rust multi-agent orchestration with an MQTT intake and a Q-learning Flappy Bird
 - **[OmniLadle.spoon](https://github.com/MadnessEngineering/OmniLadle.spoon)**: the mystical ladle that serves fresh data from the Omnispindle's depths
+
+</details>
 
 ---
 
