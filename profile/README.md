@@ -139,7 +139,7 @@ Both casks come from our [homebrew-tap](https://github.com/MadnessEngineering/ho
 
 **[👆 digitomancy-plugin](https://github.com/MadnessEngineering/digitomancy-plugin)**: *divination by fingers.* Android automation for people and agents, with anchors, checkpoints, resumable routines, and a Tasker bridge. Use it as a CLI (`dgm`), an MCP server, or a Claude plugin. Early, but working.
 
-**[📋 MadTaskCentral](https://github.com/MadnessEngineering/MadTaskCentral)**: a collection of Mad Tasker projects for Android. Two of its Tasker scenes:
+**[📋 MadTaskCentral](https://github.com/MadnessEngineering/MadTaskCentral)**: the public catalog for our Tasker projects on Android. It's still being prepared, so there's nothing to import yet. Meanwhile, two of the Tasker scenes in the workshop:
 
 <table><tr>
 <td width="50%"><img src="https://raw.githubusercontent.com/MadnessEngineering/.github/main/profile/assets/frost-ledger.jpg" alt="Frost Ledger: per-character Whiteout Survival timers with check-in, dailies and intel buttons and colour-coded preset chips"><br><sub><b>Frost Ledger</b>: Whiteout Survival timers across six characters. Green is running, yellow is done and waiting on you</sub></td>
