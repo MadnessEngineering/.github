@@ -106,6 +106,10 @@ git clone https://github.com/MadnessEngineering/crochetomancy.git ~/.claude/hook
 python3 ~/.claude/hooks/install.py
 ```
 
+**📡 MadQTT**: *turn the firehose into something a Mad Tinker can read.* The terminal dashboard for that hook stream: one tile per live Claude Code session, on every machine, showing each tool call as it happens and what failed. The package is public (`pip install madqtt`); the source isn't.
+
+<p align="center"><img src="https://raw.githubusercontent.com/MadnessEngineering/.github/main/profile/assets/madqtt-dashboard.jpg" alt="MadQTT: an eight-tile terminal dashboard, each tile one live Claude Code session streaming its tool calls" width="100%"></p>
+
 **[🪨 madman](https://github.com/MadnessEngineering/madman)**: *why underengineer anything?* The Mad Tinker voice as a Claude Code skill and plugin. A loving inversion of [Caveman](https://github.com/JuliusBrussee/caveman).
 
 **[📢 Titancall](https://github.com/MadnessEngineering/Titancall)**: *Protocol 3: Protect the Pilot.* A notification CLI that wires game voice lines into Claude Code hooks, so your agent tells you it's done the way a Titan would. macOS. Bring your own voice files.
@@ -116,7 +120,11 @@ python3 ~/.claude/hooks/install.py
 
 **[🖥️ Madness Desktop](https://github.com/MadnessEngineering/madnessDesktop)**: *focus on what matters instead of fighting with Git.* A fork of [GitHub Desktop](https://github.com/desktop/desktop) rebuilt for multi-machine workshop coordination: per-repo **Hook Loadouts**, real-time MQTT commit events from every machine, a live Omnispindle todo sidebar, and submodule tooling.
 
+<p align="center"><img src="https://raw.githubusercontent.com/MadnessEngineering/.github/main/profile/assets/madness-desktop-exploded.jpg" alt="Madness Desktop's exploded view: a repository's top-level folders drawn as isometric blocks, sized by file count and painted amber by recent commit activity" width="100%"></p>
+
 **[🐚 shellomancy](https://github.com/MadnessEngineering/shellomancy)**: a fork of the [Warp](https://github.com/warpdotdev/warp) terminal that runs fully offline, with the cloud agent removed and the lab wired in instead: a `shellomancy` control CLI, an MQTT bridge, and a MadQTT side pane. Build from source for now.
+
+<p align="center"><img src="https://raw.githubusercontent.com/MadnessEngineering/.github/main/profile/assets/shellomancy.jpg" alt="shellomancy: a session sidebar on the left, an Omnispindle todo pane in the middle, and a Claude Code session on the right" width="100%"></p>
 
 **[🧩 madness-sdk](https://github.com/MadnessEngineering/madness-sdk)**: the shared parts that keep the apps feeling like one family. One keybinding spec for Rust and TypeScript, plus themes, settings, an Omnispindle client, and the `madctl` CLI. 0.x, and it moves with the apps.
 
@@ -131,7 +139,12 @@ Both casks come from our [homebrew-tap](https://github.com/MadnessEngineering/ho
 
 **[👆 digitomancy-plugin](https://github.com/MadnessEngineering/digitomancy-plugin)**: *divination by fingers.* Android automation for people and agents, with anchors, checkpoints, resumable routines, and a Tasker bridge. Use it as a CLI (`dgm`), an MCP server, or a Claude plugin. Early, but working.
 
-**[📋 MadTaskCentral](https://github.com/MadnessEngineering/MadTaskCentral)**: a collection of Mad Tasker projects for Android.
+**[📋 MadTaskCentral](https://github.com/MadnessEngineering/MadTaskCentral)**: a collection of Mad Tasker projects for Android. Two of its Tasker scenes:
+
+<table><tr>
+<td width="50%"><img src="https://raw.githubusercontent.com/MadnessEngineering/.github/main/profile/assets/frost-ledger.jpg" alt="Frost Ledger: per-character Whiteout Survival timers with check-in, dailies and intel buttons and colour-coded preset chips"><br><sub><b>Frost Ledger</b>: Whiteout Survival timers across six characters. Green is running, yellow is done and waiting on you</sub></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/MadnessEngineering/.github/main/profile/assets/interface-panel.jpg" alt="Interface Panel: a grid of hardware and gesture triggers, with Shake bound to torch toggle and a searchable task list below"><br><sub><b>Interface Panel</b>: bind any trigger (shake, watch buttons, NFC tags) to a stack of Tasker tasks</sub></td>
+</tr></table>
 
 **Hammerspoon Spoons** for macOS:
 
